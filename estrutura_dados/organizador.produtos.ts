@@ -18,32 +18,77 @@ class NoProduto {
 class ArvoreProduto{
     public raiz: NoProduto | null = null
 
-    constructor(raiz: NoProduto){
-        this.raiz = raiz
-    }
 
     inserir(nome: string, preco: number){
         if(this.raiz === null){
             this.raiz = new NoProduto(nome, preco, null, null )
             } else {
-                const produtos = new ArvoreProduto(this.raiz)
-                produtos.
+                let atual = this.raiz
+
+                while (true) {
+                    if (preco <= atual.preco) {
+                       
+                        if(atual.esquerda === null){
+                            atual.esquerda = new NoProduto(nome, preco, null, null)
+                            return
+                        } else {
+                            atual = atual.esquerda
+                        }
+
+                    } else {
+
+                        if(atual.direita === null){
+                            atual.direita = new NoProduto(nome, preco, null, null)
+                            return
+                        } else {
+                            atual = atual.direita
+                        }
+                    }
+                }
             }
     }
 
+    buscar(preco: number){
 
-}
+        if(this.raiz ===null){
+            return false
+        }
 
+        let atual = this.raiz
 
+        while (true) {
+            if (preco === atual.preco) {
+                return true}
 
+            if (preco <= atual.preco){
+                if(atual.esquerda === null){
+                    return false
+                } else {
+                    atual = atual.esquerda
+                }
+                } else {
+                    if(atual.direita === null){
+                        return false
+                    } else {
+                        atual = atual.direita
+                    }
+                }
+            }
+               
+            }
+        }
 
+const arvore = new ArvoreProduto()
+arvore.inserir("mouse", 150)
+arvore.inserir("pilha", 20)
+arvore.inserir("teclado", 200)
+arvore.inserir("caneta", 5)
+arvore.inserir("monitor", 300)
+arvore.inserir("cabo", 180)
 
-
-
-
-const no2 = new NoProduto("pilha", 20, null, null)
-const no3 = new NoProduto("teclado", 200, null, null)
-
-const no1 = new NoProduto("mouse", 150, no2 , no3)
+console.log(arvore.raiz?.direita?.nomeProduto)                    
+console.log(arvore.raiz?.direita?.direita?.nomeProduto)           
+console.log(arvore.raiz?.direita?.esquerda?.nomeProduto)          
+console.log(arvore.raiz?.esquerda?.esquerda?.nomeProduto)         
 
 
